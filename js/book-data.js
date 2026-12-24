@@ -8,7 +8,7 @@ const booksData = [
     price: 14.99,
     rating: 4.9,
     bestseller: true,
-    image: "images/hp1.jpg",
+    image: "images/hp1.jfif",
     description: "On his eleventh birthday, Harry Potter discovers he is a wizard and is invited to attend Hogwarts School of Witchcraft and Wizardry.",
     pages: 223,
     dateAdded: "2026-10-01"
@@ -415,7 +415,7 @@ const booksData = [
     price: 10.50,
     rating: 4.8,
     bestseller: true,
-    image: "images/pride.jpg",
+    image: "images/pride.jfif",
     description: "The timeless tale of Elizabeth Bennet and Mr. Darcy navigating pride, first impressions, and social expectations.",
     pages: 432,
     dateAdded: "2026-12-02"
@@ -598,7 +598,7 @@ const booksData = [
     price: 8.99,
     rating: 5.0,
     bestseller: true,
-    image: "images/little-prince.jpg",
+    image: "images/little-prince.jfif",
     description: "A poetic tale of a young prince from another planet who teaches a stranded pilot about love, friendship, and wonder.",
     pages: 96,
     dateAdded: "2026-12-01"
