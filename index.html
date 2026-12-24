@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LoveBooks is an online bookstore with fiction, nonfiction, romance and children's books. Browse bestsellers, save a wishlist and order online.">
+  <title>LoveBooks | Online bookstore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== HEADER (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="44">LoveBooks</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="wishlist.html">Wishlist (<span id="wishlist-count">0</span>)</a></li>
+          <li><a href="checkout.html">Cart (<span id="cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>Find your next favorite book</h1>
+          <p>60 books across fiction, nonfiction, romance and children’s stories.</p>
+          <a class="button" href="catalog.html">Shop now</a>
+        </div>
+        <div class="hero-books">
+          <img src="images/pride.jfif" alt="Cover of Pride and Prejudice">
+          <img src="images/hp1.jfif" alt="Cover of Harry Potter and the Philosopher's Stone">
+          <img src="images/little-prince.jfif" alt="Cover of The Little Prince">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BESTSELLERS (filled by main.js) ===== -->
+    <section class="container section" aria-labelledby="bestsellers-title">
+      <h2 id="bestsellers-title">Bestsellers</h2>
+      <div class="slider">
+        <button class="slider-button prev" type="button" aria-label="Previous books">‹</button>
+        <div class="slider-track" id="bestsellers"></div>
+        <button class="slider-button next" type="button" aria-label="Next books">›</button>
+      </div>
+    </section>
+
+    <!-- ===== CATEGORIES ===== -->
+    <section class="container section" aria-labelledby="categories-title">
+      <h2 id="categories-title">Browse by category</h2>
+      <ul class="category-grid">
+        <li><a href="catalog.html?category=Fiction"><h3>Fiction</h3><p>Magic, mystery and classics</p></a></li>
+        <li><a href="catalog.html?category=Nonfiction"><h3>Nonfiction</h3><p>Ideas, habits and true stories</p></a></li>
+        <li><a href="catalog.html?category=Romance"><h3>Romance</h3><p>Love stories old and new</p></a></li>
+        <li><a href="catalog.html?category=Children"><h3>Children</h3><p>Adventures for young readers</p></a></li>
+      </ul>
+    </section>
+
+    <!-- ===== NEW ARRIVALS (filled by main.js) ===== -->
+    <section class="container section" aria-labelledby="new-title">
+      <h2 id="new-title">New arrivals</h2>
+      <div class="book-grid" id="new-arrivals"></div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="44">LoveBooks</a>
+        <p>Stories worth falling for.</p>
+      </div>
+      <nav aria-label="Categories">
+        <h2>Categories</h2>
+        <ul>
+          <li><a href="catalog.html?category=Fiction">Fiction</a></li>
+          <li><a href="catalog.html?category=Nonfiction">Nonfiction</a></li>
+          <li><a href="catalog.html?category=Romance">Romance</a></li>
+          <li><a href="catalog.html?category=Children">Children</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer">
+        <h2>Your shopping</h2>
+        <ul>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a href="checkout.html">Cart</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="copyright">© 2026 LoveBooks. A student project.</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/book-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
