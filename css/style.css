@@ -1,0 +1,104 @@
+/* ===== Colors and fonts ===== */
+:root {
+  --ink: #2b1b3d;
+  --rose: #b81d5b;
+  --paper: #faf7fc;
+  --white: #ffffff;
+  --gold: #f2b134;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Nunito Sans", Arial, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+h1, h2, h3, .logo { font-family: Fraunces, Georgia, serif; line-height: 1.2; }
+h2 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.container { width: min(1100px, 92%); margin: 0 auto; }
+.section { padding: 3.5rem 0 0; }
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: 1rem; background: var(--white); padding: .5rem 1rem; z-index: 10; }
+
+/* ===== Header ===== */
+.site-header { position: sticky; top: 0; z-index: 5; background: linear-gradient(100deg, var(--ink), #6b2452, var(--ink)); background-size: 200% 100%; animation: glow 12s ease-in-out infinite; color: var(--white); border-bottom: 3px solid var(--gold); transition: box-shadow .3s; }
+.header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; transition: padding .3s; }
+.site-header.scrolled { box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.site-header.scrolled .header-inner { padding: .4rem 0; }
+.logo { display: inline-flex; align-items: center; gap: .5rem; font-size: 1.6rem; color: var(--white); text-decoration: none; }
+.logo:hover img { animation: beat .8s ease-in-out; }
+.nav-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.nav-list a { display: block; padding: .4rem .9rem; border-radius: 20px; text-decoration: none; font-weight: 700; transition: background .25s, color .25s, transform .25s; }
+.nav-list a:hover { background: rgba(255,255,255,.18); transform: translateY(-2px); }
+.nav-list a[aria-current="page"] { background: var(--gold); color: var(--ink); }
+@keyframes glow { 50% { background-position: 100% 0; } }
+@keyframes beat { 30% { transform: scale(1.25); } 60% { transform: scale(.95); } }
+
+/* ===== Footer ===== */
+.site-footer { margin-top: 4rem; background: linear-gradient(160deg, #6b2452, var(--ink) 60%); color: var(--white); border-top: 6px solid var(--gold); border-radius: 40px 40px 0 0; }
+.footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; padding: 3rem 0 2rem; }
+.site-footer h2 { font-size: 1.1rem; margin-bottom: .6rem; color: var(--gold); }
+.site-footer li a { display: inline-block; text-decoration: none; transition: transform .2s, color .2s; }
+.site-footer li a:hover { color: var(--gold); transform: translateX(6px); }
+.copyright { text-align: center; padding: 1rem; border-top: 1px solid rgba(255,255,255,.2); }
+
+/* ===== Hero ===== */
+.hero { background: linear-gradient(135deg, var(--ink), #6b2452); color: var(--white); padding: 4rem 0; }
+.hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+.hero p { margin: 1rem 0 2rem; font-size: 1.15rem; }
+.button { display: inline-block; background: var(--gold); color: var(--ink); padding: .8rem 1.8rem; border: 0; border-radius: 6px; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s; }
+.button:hover { transform: translateY(-3px); }
+
+.hero-books { display: flex; justify-content: center; align-items: center; }
+.hero-books img { width: 32%; aspect-ratio: 2 / 3; object-fit: cover; background: var(--rose); border-radius: 4px; box-shadow: 0 12px 30px rgba(0,0,0,.4); animation: rise .8s ease-out both; }
+.hero-books img:nth-child(1) { rotate: -8deg; }
+.hero-books img:nth-child(2) { width: 38%; z-index: 1; }
+.hero-books img:nth-child(3) { rotate: 8deg; }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+
+/* ===== Book cards (used by main.js) ===== */
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.5rem; }
+.book-card { display: flex; flex-direction: column; gap: .3rem; background: var(--white); padding: .8rem; border-radius: 8px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.book-card:hover { transform: translateY(-6px); box-shadow: 0 10px 24px rgba(43,27,61,.15); }
+.book-card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: #e8ddef; border-radius: 4px; }
+.book-card h3 { font-size: 1.05rem; }
+.book-card .price { margin-top: auto; color: var(--rose); font-weight: 700; }
+
+/* ===== Categories ===== */
+.category-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.category-grid a { display: block; height: 100%; min-height: 170px; padding: 1.5rem; border-radius: 4px 14px 14px 4px; border-left: 10px solid rgba(0,0,0,.25); background: var(--ink); color: var(--white); text-decoration: none; transition: transform .2s; }
+.category-grid li:nth-child(2) a { background: #1f5c63; }
+.category-grid li:nth-child(3) a { background: var(--rose); }
+.category-grid li:nth-child(4) a { background: var(--gold); color: var(--ink); }
+.category-grid a:hover { transform: rotate(-2deg) scale(1.03); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ===== Bestsellers slider ===== */
+.slider { display: flex; align-items: center; gap: .5rem; }
+.slider-track { flex: 1; min-width: 0; display: flex; gap: 1.5rem; overflow-x: auto; padding: .5rem 0 1.5rem; }
+.slider-track .book-card { flex: 0 0 200px; }
+.slider-button { flex: 0 0 44px; height: 44px; border: 0; border-radius: 50%; background: var(--ink); color: var(--white); font-size: 1.8rem; line-height: 1; cursor: pointer; transition: background .2s, transform .2s; }
+.slider-button:hover { background: var(--rose); transform: scale(1.1); }
+.slider-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ===== New arrivals: 4 wider-spaced cards ===== */
+#new-arrivals {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5rem;
+}
+
+@media (max-width: 900px) {
+  #new-arrivals {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  #new-arrivals { gap: .8rem; }
+}
