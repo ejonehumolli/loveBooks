@@ -5,6 +5,12 @@ const book = booksData.find((item) => item.id === bookId);
 const detailContainer = document.getElementById("book-detail");
 const reviewsSection = document.getElementById("reviews-section");
 
+function escapeHTML(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
 function showMessage(elementId, text, type = "success") {
   const box = document.getElementById(elementId);
   if (!box) return;
@@ -132,11 +138,11 @@ if (!book) {
         (rev) => `
         <article class="review-item">
           <div class="review-header">
-            <strong>${rev.name}</strong>
+            <strong>${escapeHTML(rev.name)}</strong>
             <span class="review-rating">${"★".repeat(Number(rev.rating))} (${rev.rating}/5)</span>
           </div>
           <p class="review-date">${rev.date}</p>
-          <p class="review-text">${rev.comment}</p>
+          <p class="review-text">${escapeHTML(rev.comment)}</p>
         </article>
       `
       )
