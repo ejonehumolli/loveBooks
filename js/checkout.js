@@ -56,11 +56,11 @@ function renderCart() {
       return `
         <tr style="border-bottom: 1px solid #e5e7eb;">
           <td style="padding: 10px;">${book.title}</td>
-          <td style="padding: 10px;">$${Number(book.price).toFixed(2)}</td>
+          <td style="padding: 10px;">€${Number(book.price).toFixed(2)}</td>
           <td style="padding: 10px;">${book.qty}</td>
-          <td style="padding: 10px;"><strong>$${subtotal.toFixed(2)}</strong></td>
+          <td style="padding: 10px;"><strong>€${subtotal.toFixed(2)}</strong></td>
           <td style="padding: 10px;">
-            <button class="button" type="button" style="background: #b91c1c;" onclick="removeFromCart('${book.id}')">Remove</button>
+            <button class="button" type="button" style="background: #b91c1c; color: #fff;" onclick="removeFromCart('${book.id}')">Remove</button>
           </td>
         </tr>
       `;

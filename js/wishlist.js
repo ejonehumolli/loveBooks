@@ -48,13 +48,13 @@ function renderWishlist() {
     .map(
       (book) => `
       <article class="book-card">
-        <img src="${book.image}" alt="Cover of ${book.title}" style="width: 100%; height: 240px; object-fit: cover;">
+        <img src="${book.image}" alt="Cover of ${book.title}">
         <h3>${book.title}</h3>
         <p>${book.author}</p>
-        <p><strong>$${Number(book.price).toFixed(2)}</strong></p>
-        <div style="display: flex; gap: 8px; margin-top: 10px;">
+        <p><strong>€${Number(book.price).toFixed(2)}</strong></p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
           <button class="button" type="button" onclick="moveToCart('${book.id}')">Move to Cart</button>
-          <button class="button" type="button" style="background: #b91c1c;" onclick="removeFromWishlist('${book.id}')">Remove</button>
+          <button class="button" type="button" style="background: #b91c1c; color: #fff;" onclick="removeFromWishlist('${book.id}')">Remove</button>
         </div>
       </article>
     `
