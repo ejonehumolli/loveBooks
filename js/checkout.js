@@ -41,8 +41,8 @@ function renderCart() {
   if (cart.length === 0) {
     cartTableBody.innerHTML = `
       <tr>
-        <td colspan="5" style="padding: 20px; text-align: center;">
-          Your cart is empty. <a href="catalog.html">Go to catalog</a>.
+        <td colspan="5" style="text-align: center; padding: 1.5rem;">
+          Your cart is empty. <a href="catalog.html" style="color: var(--rose); font-weight: 700;">Go to catalog</a>.
         </td>
       </tr>
     `;
@@ -54,13 +54,13 @@ function renderCart() {
     .map((book) => {
       const subtotal = Number(book.price) * book.qty;
       return `
-        <tr style="border-bottom: 1px solid #e5e7eb;">
-          <td style="padding: 10px;">${book.title}</td>
-          <td style="padding: 10px;">€${Number(book.price).toFixed(2)}</td>
-          <td style="padding: 10px;">${book.qty}</td>
-          <td style="padding: 10px;"><strong>€${subtotal.toFixed(2)}</strong></td>
-          <td style="padding: 10px;">
-            <button class="button" type="button" style="background: #b91c1c; color: #fff;" onclick="removeFromCart('${book.id}')">Remove</button>
+        <tr>
+          <td>${book.title}</td>
+          <td>€${Number(book.price).toFixed(2)}</td>
+          <td>${book.qty}</td>
+          <td><strong>€${subtotal.toFixed(2)}</strong></td>
+          <td>
+            <button class="wc-btn wc-btn-danger" type="button" onclick="removeFromCart('${book.id}')">Remove</button>
           </td>
         </tr>
       `;
@@ -87,7 +87,7 @@ function removeFromCart(id) {
 function clearErrors() {
   document.querySelectorAll('.error').forEach((el) => (el.textContent = ''));
   formMessage.textContent = '';
-  formMessage.style.color = '';
+  formMessage.className = 'feedback-msg';
 }
 
 function validateForm() {
@@ -131,19 +131,19 @@ form.addEventListener('submit', (e) => {
 
   if (getCart().length === 0) {
     formMessage.textContent = 'Your cart is empty. Add books before placing an order.';
-    formMessage.style.color = '#b91c1c';
+    formMessage.className = 'feedback-msg error';
     return;
   }
 
   if (validateForm()) {
     formMessage.textContent = 'Order placed successfully! Thank you for shopping with LoveBooks.';
-    formMessage.style.color = '#15803d';
+    formMessage.className = 'feedback-msg success';
     localStorage.removeItem('cart');
     renderCart();
     form.reset();
   } else {
     formMessage.textContent = 'Please fix the errors above and try again.';
-    formMessage.style.color = '#b91c1c';
+    formMessage.className = 'feedback-msg error';
   }
 });
 

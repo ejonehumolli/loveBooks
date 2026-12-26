@@ -39,7 +39,9 @@ function renderWishlist() {
 
   if (wishlist.length === 0) {
     wishlistContainer.innerHTML = `
-      <p>Your wishlist is empty. <a href="catalog.html">Browse books</a>.</p>
+      <div class="empty-state">
+        <p>Your wishlist is empty. <a href="catalog.html">Browse books</a>.</p>
+      </div>
     `;
     return;
   }
@@ -52,9 +54,9 @@ function renderWishlist() {
         <h3>${book.title}</h3>
         <p>${book.author}</p>
         <p><strong>€${Number(book.price).toFixed(2)}</strong></p>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
-          <button class="button" type="button" onclick="moveToCart('${book.id}')">Move to Cart</button>
-          <button class="button" type="button" style="background: #b91c1c; color: #fff;" onclick="removeFromWishlist('${book.id}')">Remove</button>
+        <div class="card-actions">
+          <button class="wc-btn wc-btn-primary" type="button" onclick="moveToCart('${book.id}')">Move to Cart</button>
+          <button class="wc-btn wc-btn-danger" type="button" onclick="removeFromWishlist('${book.id}')">Remove</button>
         </div>
       </article>
     `
