@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Review your cart and place your order at LoveBooks.">
+  <title>Checkout | LoveBooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== HEADER (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="44">LoveBooks</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="wishlist.html">Wishlist (<span id="wishlist-count">0</span>)</a></li>
+          <li><a href="checkout.html" aria-current="page">Cart (<span id="cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container section">
+      <h1>Checkout</h1>
+
+      <!-- Cart Table -->
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem;">
+          <thead>
+            <tr style="text-align: left; border-bottom: 2px solid #ccc;">
+              <th style="padding: 10px;">Book</th>
+              <th style="padding: 10px;">Price</th>
+              <th style="padding: 10px;">Quantity</th>
+              <th style="padding: 10px;">Subtotal</th>
+              <th style="padding: 10px;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="cart-table-body"></tbody>
+        </table>
+      </div>
+
+      <h2>Total: €<span id="cart-total">0.00</span></h2>
+
+      <!-- Payment / Order Form -->
+      <form id="checkout-form" novalidate style="max-width: 500px; margin-top: 2rem; display: grid; gap: 1rem;">
+        <div>
+          <label for="name">Full Name</label><br>
+          <input type="text" id="name" placeholder="Filan Fisteku" style="width: 100%; padding: 8px;">
+          <small class="error" id="error-name" style="color: #b91c1c; display: block;"></small>
+        </div>
+
+        <div>
+          <label for="email">Email</label><br>
+          <input type="email" id="email" placeholder="filan@example.com" style="width: 100%; padding: 8px;">
+          <small class="error" id="error-email" style="color: #b91c1c; display: block;"></small>
+        </div>
+
+        <div>
+          <label for="address">Address</label><br>
+          <input type="text" id="address" placeholder="Rr. Dëshmorët e Kombit" style="width: 100%; padding: 8px;">
+          <small class="error" id="error-address" style="color: #b91c1c; display: block;"></small>
+        </div>
+
+        <div>
+          <label for="city">City</label><br>
+          <input type="text" id="city" placeholder="Prishtina" style="width: 100%; padding: 8px;">
+          <small class="error" id="error-city" style="color: #b91c1c; display: block;"></small>
+        </div>
+
+        <div>
+          <label for="payment">Payment Method</label><br>
+          <select id="payment" style="width: 100%; padding: 8px;">
+            <option value="">-- Select payment method --</option>
+            <option value="card">Credit / Debit Card</option>
+            <option value="cash">Cash on Delivery</option>
+          </select>
+          <small class="error" id="error-payment" style="color: #b91c1c; display: block;"></small>
+        </div>
+
+        <button class="button" type="submit">Place Order</button>
+        <p id="form-message" style="font-weight: bold;"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="44">LoveBooks</a>
+        <p>Stories worth falling for.</p>
+      </div>
+      <nav aria-label="Categories">
+        <h2>Categories</h2>
+        <ul>
+          <li><a href="catalog.html?category=Fiction">Fiction</a></li>
+          <li><a href="catalog.html?category=Nonfiction">Nonfiction</a></li>
+          <li><a href="catalog.html?category=Romance">Romance</a></li>
+          <li><a href="catalog.html?category=Children">Children</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer">
+        <h2>Your shopping</h2>
+        <ul>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a href="checkout.html">Cart</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="copyright">© 2026 LoveBooks. A student project.</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/book-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
