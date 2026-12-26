@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LoveBooks book details, description, price, rating and customer reviews.">
+  <title>Book Details | LoveBooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .book-detail-page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      padding-bottom: 4rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: #5b1f5b;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: #e84b8a;
+      transform: translateX(-4px);
+    }
+
+    .book-detail-card {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 2.5rem;
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(91, 31, 91, 0.12);
+      border-top: 5px solid #f0b429;
+    }
+
+    .book-detail-image img {
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      object-fit: cover;
+    }
+
+    .book-category {
+      display: inline-block;
+      background: #fce4ef;
+      color: #b82964;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .book-detail-info h1 {
+      color: #2e0f2e;
+      margin: 0 0 0.4rem;
+      line-height: 1.2;
+    }
+
+    .book-author {
+      font-size: 1.1rem;
+      color: #5a4a5a;
+      margin: 0 0 0.8rem;
+    }
+
+    .book-rating {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #d99b00;
+      margin: 0 0 0.8rem;
+    }
+
+    .book-price {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #5b1f5b;
+      margin: 0 0 1rem;
+    }
+
+    .book-description {
+      color: #3d333d;
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+
+    .book-meta {
+      list-style: none;
+      padding: 1rem 1.2rem;
+      margin: 0 0 1.5rem;
+      background: #faf5fa;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .book-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn,
+    .review-form .button {
+      border: none;
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #5b1f5b, #8c2d6e);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(91, 31, 91, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(91, 31, 91, 0.35);
+    }
+
+    .btn-secondary {
+      background: #fff0f6;
+      color: #c2255c;
+      border: 2px solid #f7a6c4;
+    }
+
+    .btn-secondary:hover {
+      background: #e84b8a;
+      color: #ffffff;
+      border-color: #e84b8a;
+      transform: translateY(-2px);
+    }
+
+    .review-form .button {
+      background: linear-gradient(135deg, #f0b429, #f59e0b);
+      color: #2e0f2e;
+      box-shadow: 0 6px 16px rgba(240, 180, 41, 0.35);
+      width: fit-content;
+    }
+
+    .review-form .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(240, 180, 41, 0.45);
+    }
+
+    .feedback-msg {
+      margin-top: 0.9rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .feedback-msg.success {
+      background: #e6f7ee;
+      color: #166534;
+      border-left: 4px solid #22c55e;
+    }
+
+    .feedback-msg.error {
+      background: #feecec;
+      color: #991b1b;
+      border-left: 4px solid #ef4444;
+    }
+
+    .feedback-msg.info {
+      background: #eef2ff;
+      color: #3730a3;
+      border-left: 4px solid #6366f1;
+    }
+
+    .reviews-section {
+      margin-top: 3rem;
+    }
+
+    .reviews-section h2 {
+      color: #2e0f2e;
+      margin-bottom: 1.2rem;
+    }
+
+    .review-form {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(91, 31, 91, 0.08);
+      border-left: 5px solid #e84b8a;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      color: #4a194a;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #e7d9e7;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fdfafd;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #8c2d6e;
+      box-shadow: 0 0 0 4px rgba(140, 45, 110, 0.12);
+      background: #ffffff;
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .review-item {
+      background: #ffffff;
+      padding: 1.3rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(91, 31, 91, 0.07);
+      border-left: 4px solid #f0b429;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.3rem;
+    }
+
+    .review-rating {
+      color: #d99b00;
+      font-weight: 700;
+    }
+
+    .review-date {
+      font-size: 0.85rem;
+      color: #7d6b7d;
+      margin: 0 0 0.6rem;
+    }
+
+    .review-text {
+      margin: 0;
+      color: #2e242e;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .book-detail-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="44">LoveBooks</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="wishlist.html">Wishlist (<span id="wishlist-count">0</span>)</a></li>
+          <li><a href="checkout.html">Cart (<span id="cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container section book-detail-page">
+    <a href="catalog.html" class="back-link">&larr; Back to Catalog</a>
+
+    <section id="book-detail"></section>
+
+    <section id="reviews-section" class="reviews-section">
+      <h2>Customer Reviews</h2>
+
+      <form id="review-form" class="review-form" novalidate>
+        <div class="form-group">
+          <label for="reviewer-name">Your Name</label>
+          <input type="text" id="reviewer-name" name="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="reviewer-rating">Rating</label>
+          <select id="reviewer-rating" name="rating" required>
+            <option value="">Select a rating</option>
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Very Good</option>
+            <option value="3">3 - Good</option>
+            <option value="2">2 - Fair</option>
+            <option value="1">1 - Poor</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="reviewer-comment">Your Review</label>
+          <textarea id="reviewer-comment" name="comment" rows="4" placeholder="Write your thoughts about this book..." required></textarea>
+        </div>
+
+        <button type="submit" class="button">Submit Review</button>
+        <div id="review-message" class="feedback-msg" style="display: none;" aria-live="polite"></div>
+      </form>
+
+      <div id="reviews-list" class="reviews-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="44">LoveBooks</a>
+        <p>Stories worth falling for.</p>
+      </div>
+      <nav aria-label="Categories">
+        <h2>Categories</h2>
+        <ul>
+          <li><a href="catalog.html?category=Fiction">Fiction</a></li>
+          <li><a href="catalog.html?category=Nonfiction">Nonfiction</a></li>
+          <li><a href="catalog.html?category=Romance">Romance</a></li>
+          <li><a href="catalog.html?category=Children">Children</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer">
+        <h2>Your shopping</h2>
+        <ul>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a href="checkout.html">Cart</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="copyright">© 2026 LoveBooks. A student project.</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/book-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/book-detail.js"></script>
+</body>
+</html>
