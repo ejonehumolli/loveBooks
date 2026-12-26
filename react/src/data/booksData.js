@@ -20,7 +20,7 @@ export const booksData = [
     price: 12.50,
     rating: 4.7,
     bestseller: true,
-    image: "images/the-alchemist.jpg",
+    image: "images/the-alchemist.jfif",
     description: "A young Andalusian shepherd travels to Egypt after having a recurring dream of finding a treasure there.",
     pages: 208,
     dateAdded: "2026-10-03"
@@ -59,7 +59,7 @@ export const booksData = [
     price: 14.00,
     rating: 4.9,
     bestseller: false,
-    image: "images/mockingbird.jpg",
+    image: "images/mockingbird.webp",
     description: "Through the eyes of young Scout Finch, a classic story of racial injustice and moral courage in the American South.",
     pages: 281,
     dateAdded: "2026-10-09"
@@ -72,7 +72,7 @@ export const booksData = [
     price: 12.00,
     rating: 4.3,
     bestseller: false,
-    image: "images/catcher-in-the-rye.jpg",
+    image: "images/catcher-in-the-rye.jfif",
     description: "After being expelled from prep school, Holden Caulfield wanders New York City reflecting on identity and belonging.",
     pages: 234,
     dateAdded: "2026-10-11"
@@ -85,7 +85,7 @@ export const booksData = [
     price: 15.99,
     rating: 4.9,
     bestseller: true,
-    image: "images/the-hobbit.jpg",
+    image: "images/hobbit.jpg",
     description: "Bilbo Baggins is swept into an epic quest to reclaim the lost Dwarf Kingdom of Erebor from the dragon Smaug.",
     pages: 310,
     dateAdded: "2026-10-13"
@@ -111,7 +111,7 @@ export const booksData = [
     price: 17.99,
     rating: 4.8,
     bestseller: true,
-    image: "images/dune.jpg",
+    image: "images/dune.jfif",
     description: "On the desert planet Arrakis, young Paul Atreides must navigate political intrigue and survival to shape the future of the universe.",
     pages: 688,
     dateAdded: "2026-10-17"
@@ -150,7 +150,7 @@ export const booksData = [
     price: 12.99,
     rating: 4.6,
     bestseller: false,
-    image: "images/life-of-pi.jpg",
+    image: "images/life-of-pi.jfif",
     description: "After a shipwreck, a teenage boy survives on a lifeboat in the Pacific Ocean alongside a Bengal tiger named Richard Parker.",
     pages: 319,
     dateAdded: "2026-10-23"
@@ -163,7 +163,7 @@ export const booksData = [
     price: 12.75,
     rating: 4.5,
     bestseller: false,
-    image: "images/brave-new-world.jpg",
+    image: "images/brave-new-world.jfif",
     description: "A futuristic society engineered for stability and pleasure hides a chilling loss of freedom and genuine human emotion.",
     pages: 268,
     dateAdded: "2026-10-25"
@@ -176,7 +176,7 @@ export const booksData = [
     price: 14.25,
     rating: 4.6,
     bestseller: false,
-    image: "images/midnight-library.jpg",
+    image: "images/midnight-library.jfif",
     description: "Between life and death lies a library where each book gives Nora the chance to try another life she could have lived.",
     pages: 304,
     dateAdded: "2026-10-27"
@@ -189,7 +189,7 @@ export const booksData = [
     price: 11.50,
     rating: 4.6,
     bestseller: false,
-    image: "images/fahrenheit-451.jpg",
+    image: "images/fahrenheit.jfif",
     description: "In a future where books are banned and burned by firemen, Guy Montag begins to question everything he has been taught.",
     pages: 194,
     dateAdded: "2026-10-29"
@@ -228,7 +228,7 @@ export const booksData = [
     price: 19.99,
     rating: 4.7,
     bestseller: false,
-    image: "images/thinking-fast-slow.jpg",
+    image: "images/thinking.jfif",
     description: "A groundbreaking look at the two systems that drive the way we think: fast intuition and slow, deliberate reasoning.",
     pages: 499,
     dateAdded: "2026-11-04"
@@ -241,7 +241,7 @@ export const booksData = [
     price: 16.50,
     rating: 4.6,
     bestseller: false,
-    image: "images/deep-work.jpg",
+    image: "images/deep-work.jfif",
     description: "Rules for focused success in a distracted world, teaching how to master complex tasks and produce high-value work.",
     pages: 296,
     dateAdded: "2026-11-06"
@@ -254,7 +254,7 @@ export const booksData = [
     price: 15.00,
     rating: 4.7,
     bestseller: false,
-    image: "images/power-of-now.jpg",
+    image: "images/power.jfif",
     description: "A spiritual guide emphasizing the importance of living fully in the present moment to overcome stress and anxiety.",
     pages: 236,
     dateAdded: "2026-11-08"
@@ -306,7 +306,7 @@ export const booksData = [
     price: 13.50,
     rating: 4.9,
     bestseller: false,
-    image: "images/mans-search.jpg",
+    image: "images/mens-search.jfif",
     description: "A psychiatrist's reflections on surviving Nazi concentration camps and finding purpose even in the darkest circumstances.",
     pages: 184,
     dateAdded: "2026-11-16"
@@ -319,7 +319,7 @@ export const booksData = [
     price: 18.00,
     rating: 4.7,
     bestseller: false,
-    image: "images/7-habits.jpg",
+    image: "images/7-habits.jfif",
     description: "A classic framework for personal and professional growth centered on fairness, integrity, and proactive leadership.",
     pages: 432,
     dateAdded: "2026-11-18"
@@ -332,7 +332,7 @@ export const booksData = [
     price: 15.99,
     rating: 4.6,
     bestseller: false,
-    image: "images/quiet.jpg",
+    image: "images/quiet.jfif",
     description: "An insightful look at how society undervalues introverts and how quiet strengths drive creativity and leadership.",
     pages: 352,
     dateAdded: "2026-11-20"
@@ -358,7 +358,7 @@ export const booksData = [
     price: 15.50,
     rating: 4.5,
     bestseller: false,
-    image: "images/subtle-art.jpg",
+    image: "images/subtle-art.jfif",
     description: "A blunt, refreshing approach to living a better life by focusing only on what truly matters and accepting limits.",
     pages: 224,
     dateAdded: "2026-11-24"
@@ -371,7 +371,7 @@ export const booksData = [
     price: 14.99,
     rating: 4.7,
     bestseller: false,
-    image: "images/rich-dad.jpg",
+    image: "images/rich-dad.jfif",
     description: "Personal finance lessons comparing two mindsets about money, investing, assets, and building financial independence.",
     pages: 336,
     dateAdded: "2026-11-26"
@@ -397,7 +397,7 @@ export const booksData = [
     price: 13.00,
     rating: 4.6,
     bestseller: true,
-    image: "images/it-ends-with-us.jpg",
+    image: "images/it-ends.jfif",
     description: "A deeply emotional romance about love, resilience, and making difficult choices for a better future.",
     pages: 384,
     dateAdded: "2026-12-01"
@@ -423,7 +423,7 @@ export const booksData = [
     price: 12.99,
     rating: 4.7,
     bestseller: false,
-    image: "images/the-notebook.jpg",
+    image: "images/notebook.jfif",
     description: "A tender love story about Noah and Allie, whose bond endures across decades, distance, and fading memories.",
     pages: 214,
     dateAdded: "2026-12-03"
@@ -436,7 +436,7 @@ export const booksData = [
     price: 13.50,
     rating: 4.7,
     bestseller: false,
-    image: "images/me-before-you.jpg",
+    image: "images/me-before-you.jfif",
     description: "Louisa takes a job caring for a cynical wheelchair-bound man, and together they discover how to live boldly.",
     pages: 369,
     dateAdded: "2026-12-04"
@@ -449,7 +449,7 @@ export const booksData = [
     price: 14.00,
     rating: 4.6,
     bestseller: true,
-    image: "images/love-hypothesis.jpg",
+    image: "images/love-hypothesis.jfif",
     description: "A fake relationship between a Ph.D. candidate and a brooding young professor turns into something unexpectedly real.",
     pages: 384,
     dateAdded: "2026-12-05"
@@ -462,7 +462,7 @@ export const booksData = [
     price: 13.99,
     rating: 4.5,
     bestseller: false,
-    image: "images/beach-read.jpg",
+    image: "images/beach-read.jfif",
     description: "Two rival writers with writer's block spend a summer swapping genres, discovering romance along the way.",
     pages: 361,
     dateAdded: "2026-12-06"
@@ -475,7 +475,7 @@ export const booksData = [
     price: 14.25,
     rating: 4.6,
     bestseller: false,
-    image: "images/people-vacation.jpg",
+    image: "images/people-we-meet.jfif",
     description: "Two best friends take one last summer trip together to mend their falling out and confront hidden feelings.",
     pages: 364,
     dateAdded: "2026-12-07"
@@ -488,7 +488,7 @@ export const booksData = [
     price: 12.75,
     rating: 4.5,
     bestseller: false,
-    image: "images/ugly-love.jpg",
+    image: "images/ugly-love.jfif",
     description: "An airline pilot and a nursing student agree to a no-strings-attached arrangement, until past wounds surface.",
     pages: 337,
     dateAdded: "2026-12-08"
@@ -501,7 +501,7 @@ export const booksData = [
     price: 11.25,
     rating: 4.8,
     bestseller: false,
-    image: "images/jane-eyre.jpg",
+    image: "images/jane-eyre.jfif",
     description: "An independent young governess falls in love with the enigmatic Mr. Rochester while guarding her own dignity.",
     pages: 500,
     dateAdded: "2026-12-09"
@@ -514,7 +514,7 @@ export const booksData = [
     price: 12.50,
     rating: 4.7,
     bestseller: true,
-    image: "images/fault-in-stars.jpg",
+    image: "images/fault-stars.jfif",
     description: "Two witty teenagers living with cancer meet at a support group and fall deeply in love despite the odds.",
     pages: 313,
     dateAdded: "2026-12-10"
@@ -540,7 +540,7 @@ export const booksData = [
     price: 13.25,
     rating: 4.5,
     bestseller: false,
-    image: "images/hating-game.jpg",
+    image: "images/hating-game.jfif",
     description: "Two fiercely competitive coworkers vying for the same promotion realize the line between hate and love is razor-thin.",
     pages: 384,
     dateAdded: "2026-12-12"
@@ -553,7 +553,7 @@ export const booksData = [
     price: 14.99,
     rating: 4.7,
     bestseller: false,
-    image: "images/rwrb.jpg",
+    image: "images/red-white.jfif",
     description: "When the First Son of the United States clashes with a British prince, a staged friendship blossoms into secret romance.",
     pages: 421,
     dateAdded: "2026-12-13"
@@ -566,7 +566,7 @@ export const booksData = [
     price: 10.99,
     rating: 4.6,
     bestseller: false,
-    image: "images/sense-sensibility.jpg",
+    image: "images/sense-sensibility.jfif",
     description: "Two sisters with contrasting temperaments—pragmatic Elinor and passionate Marianne—navigate heartbreak and love.",
     pages: 409,
     dateAdded: "2026-12-14"
@@ -579,7 +579,7 @@ export const booksData = [
     price: 13.75,
     rating: 4.4,
     bestseller: false,
-    image: "images/spanish-love.jpg",
+    image: "images/spanish-love.jfif",
     description: "Catalina desperately needs a date to her sister's wedding in Spain, and her infuriating coworker volunteers to play the part.",
     pages: 448,
     dateAdded: "2026-12-15"
@@ -605,7 +605,7 @@ export const booksData = [
     price: 9.99,
     rating: 4.9,
     bestseller: true,
-    image: "images/matilda.jpg",
+    image: "images/matilda.jfif",
     description: "A brilliant young girl who loves reading discovers she has extraordinary powers to stand up to unfair adults.",
     pages: 240,
     dateAdded: "2026-12-02"
@@ -618,7 +618,7 @@ export const booksData = [
     price: 9.50,
     rating: 4.9,
     bestseller: false,
-    image: "images/charlottes-web.jpg",
+    image: "images/charlotte-web.jfif",
     description: "A heartwarming story of friendship between a clever barn spider named Charlotte and a sweet pig named Wilbur.",
     pages: 184,
     dateAdded: "2026-12-03"
@@ -631,7 +631,7 @@ export const booksData = [
     price: 10.25,
     rating: 4.8,
     bestseller: true,
-    image: "images/charlie-chocolate.jpg",
+    image: "images/chocolate-factory.jpg",
     description: "Poor young Charlie Bucket wins a golden ticket to tour the magical and mysterious factory of Willy Wonka.",
     pages: 192,
     dateAdded: "2026-12-04"
@@ -644,7 +644,7 @@ export const booksData = [
     price: 11.00,
     rating: 4.8,
     bestseller: false,
-    image: "images/winnie-pooh.jpg",
+    image: "images/winnie-pooh.jfif",
     description: "Gentle adventures in the Hundred Acre Wood with Pooh, Piglet, Tigger, Eeyore, and Christopher Robin.",
     pages: 161,
     dateAdded: "2026-12-05"
@@ -657,7 +657,7 @@ export const booksData = [
     price: 9.75,
     rating: 4.7,
     bestseller: false,
-    image: "images/alice-wonderland.jpg",
+    image: "images/alice.jfif",
     description: "Young Alice falls down a rabbit hole into a whimsical fantasy world filled with curious creatures and riddles.",
     pages: 200,
     dateAdded: "2026-12-06"
@@ -670,7 +670,7 @@ export const booksData = [
     price: 11.99,
     rating: 4.9,
     bestseller: true,
-    image: "images/narnia.jpg",
+    image: "images/lion-witch.jfif",
     description: "Four siblings step through an old wardrobe into the magical land of Narnia, locked in eternal winter.",
     pages: 208,
     dateAdded: "2026-12-07"
@@ -683,7 +683,7 @@ export const booksData = [
     price: 12.50,
     rating: 4.8,
     bestseller: false,
-    image: "images/percy-jackson.jpg",
+    image: "images/percy-jackson.jfif",
     description: "Twelve-year-old Percy discovers he is a demigod and sets out across America to recover Zeus's stolen lightning bolt.",
     pages: 377,
     dateAdded: "2026-12-08"
@@ -696,7 +696,7 @@ export const booksData = [
     price: 8.50,
     rating: 4.8,
     bestseller: false,
-    image: "images/giving-tree.jpg",
+    image: "images/giving-tree.jfif",
     description: "A touching picture book about the lifelong bond between a boy and a generous tree that loves him unconditionally.",
     pages: 64,
     dateAdded: "2026-12-09"
@@ -709,7 +709,7 @@ export const booksData = [
     price: 9.99,
     rating: 4.7,
     bestseller: false,
-    image: "images/the-bfg.jpg",
+    image: "images/bfg.jfif",
     description: "Sophie teams up with the Big Friendly Giant to stop the wicked giants from invading the human world.",
     pages: 208,
     dateAdded: "2026-12-10"
@@ -722,7 +722,7 @@ export const booksData = [
     price: 7.99,
     rating: 4.8,
     bestseller: false,
-    image: "images/green-eggs.jpg",
+    image: "images/eggs-ham.jfif",
     description: "A playful rhyming classic in which Sam-I-Am tries to convince a stubborn friend to try something new.",
     pages: 62,
     dateAdded: "2026-12-11"
@@ -735,7 +735,7 @@ export const booksData = [
     price: 11.50,
     rating: 4.9,
     bestseller: true,
-    image: "images/wonder.jpg",
+    image: "images/wonder.jfif",
     description: "Auggie Pullman starts fifth grade at a mainstream school, teaching his classmates the true meaning of kindness.",
     pages: 315,
     dateAdded: "2026-12-12"
@@ -748,7 +748,7 @@ export const booksData = [
     price: 8.99,
     rating: 4.8,
     bestseller: false,
-    image: "images/wild-things.jpg",
+    image: "images/wild-things.jfif",
     description: "After being sent to bed without supper, Max sails to an island inhabited by giant, mischievous monsters.",
     pages: 48,
     dateAdded: "2026-12-13"
@@ -761,7 +761,7 @@ export const booksData = [
     price: 10.50,
     rating: 4.7,
     bestseller: false,
-    image: "images/secret-garden.jpg",
+    image: "images/secret-garden.webp",
     description: "An orphaned girl discovers a hidden, neglected garden and brings it—and herself—back to life.",
     pages: 331,
     dateAdded: "2026-12-14"
@@ -774,7 +774,7 @@ export const booksData = [
     price: 10.99,
     rating: 4.8,
     bestseller: false,
-    image: "images/anne-gables.jpg",
+    image: "images/anne.jfif",
     description: "An imaginative, talkative red-haired orphan wins the hearts of two siblings on a farm in Prince Edward Island.",
     pages: 320,
     dateAdded: "2026-12-15"
