@@ -67,7 +67,7 @@ function renderCart() {
     })
     .join('');
 
-  // Total calculation using .reduce()
+
   const total = cart.reduce((sum, book) => {
     return sum + Number(book.price) * book.qty;
   }, 0);
