@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalog | LoveBooks</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">LoveBooks</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html" class="active">Catalog</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a href="checkout.html">Cart / Checkout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container catalog-page">
+    <section class="catalog-header">
+      <h1>Book Catalog</h1>
+      <p id="results-count">Showing all books</p>
+    </section>
+
+    <section class="catalog-controls">
+      <div class="search-wrapper">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search by title or author..."
+          aria-label="Search books by title or author"
+        />
+      </div>
+
+      <div class="sort-wrapper">
+        <label for="sort-select">Sort by:</label>
+        <select id="sort-select">
+          <option value="default">Default</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating-desc">Rating: High to Low</option>
+        </select>
+      </div>
+
+      <button type="button" id="toggle-filters-btn" class="btn-filter-toggle">
+        Filter Categories
+      </button>
+    </section>
+
+    <section id="filters-panel" class="category-filters">
+      <button type="button" class="filter-btn active" data-category="All">All</button>
+      <button type="button" class="filter-btn" data-category="Fiction">Fiction</button>
+      <button type="button" class="filter-btn" data-category="Nonfiction">Nonfiction</button>
+      <button type="button" class="filter-btn" data-category="Romance">Romance</button>
+      <button type="button" class="filter-btn" data-category="Children">Children</button>
+    </section>
+
+    <section id="books-grid" class="books-grid"></section>
+
+    <p id="no-results" class="no-results" style="display: none;">
+      No books found matching your search or filter.
+    </p>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 LoveBooks. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/books.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>
