@@ -1,97 +1,96 @@
-// Catalog page: render, filter, search and sort the books in booksData
-$(function () {
-  if (typeof booksData === "undefined") {
-    $("#results-count").text("Book data did not load. Check js/books.js.");
-    return;
-  }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse all LoveBooks titles. Search by title or author, filter by category and sort by price or rating.">
+  <title>Catalog | LoveBooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/catalog.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  const categories = ["All", "Fiction", "Nonfiction", "Romance", "Children"];
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="44">LoveBooks</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html" aria-current="page">Catalog</a></li>
+          <li><a href="wishlist.html">Wishlist (<span id="wishlist-count">0</span>)</a></li>
+          <li><a href="checkout.html">Cart (<span id="cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-  // Read ?category=... (used by the Home page category cards)
-  const requested = new URLSearchParams(window.location.search).get("category") || "";
+  <main id="main">
+    <section class="container section">
+      <h1>Book Catalog</h1>
+      <p id="results-count" aria-live="polite">Loading books...</p>
 
-  const state = {
-    category: categories.find(c => c.toLowerCase() === requested.toLowerCase()) || "All",
-    search: "",
-    sort: "default"
-  };
+      <div class="catalog-controls">
+        <input type="search" id="search-input" placeholder="Search by title or author..." aria-label="Search books by title or author">
+        <div class="sort-wrapper">
+          <label for="sort-select">Sort by:</label>
+          <select id="sort-select">
+            <option value="default">Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Rating: High to Low</option>
+          </select>
+        </div>
+        <button type="button" id="toggle-filters-btn" class="button" aria-expanded="true" aria-controls="filters-panel">Filter Categories</button>
+      </div>
 
-  const $grid = $("#books-grid");
-  const $count = $("#results-count");
-  const $filterButtons = $("#filters-panel .filter-btn");
+      <div id="filters-panel" class="category-filters">
+        <button type="button" class="filter-btn active" data-category="All">All</button>
+        <button type="button" class="filter-btn" data-category="Fiction">Fiction</button>
+        <button type="button" class="filter-btn" data-category="Nonfiction">Nonfiction</button>
+        <button type="button" class="filter-btn" data-category="Romance">Romance</button>
+        <button type="button" class="filter-btn" data-category="Children">Children</button>
+      </div>
 
-  // Make text safe to insert into HTML
-  const escapeHTML = value => $("<div>").text(value).html().replace(/"/g, "&quot;");
+      <div id="books-grid" class="book-grid"></div>
+      <p id="no-results" class="no-results" style="display: none;">No books found matching your search or filter.</p>
+    </section>
+  </main>
 
-  function getVisibleBooks() {
-    const query = state.search.trim().toLowerCase();
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="44" height="44">LoveBooks</a>
+        <p>Stories worth falling for.</p>
+      </div>
+      <nav aria-label="Categories">
+        <h2>Categories</h2>
+        <ul>
+          <li><a href="catalog.html?category=Fiction">Fiction</a></li>
+          <li><a href="catalog.html?category=Nonfiction">Nonfiction</a></li>
+          <li><a href="catalog.html?category=Romance">Romance</a></li>
+          <li><a href="catalog.html?category=Children">Children</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Footer">
+        <h2>Your shopping</h2>
+        <ul>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a href="checkout.html">Cart</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="copyright">© 2026 LoveBooks. A student project.</p>
+  </footer>
 
-    const result = booksData.filter(book => {
-      const inCategory = state.category === "All" ||
-        book.category.toLowerCase() === state.category.toLowerCase();
-      const matches = book.title.toLowerCase().includes(query) ||
-        book.author.toLowerCase().includes(query);
-      return inCategory && matches;
-    });
-
-    // filter() returns a new array, so sorting never changes booksData
-    const sorters = {
-      "price-asc": (a, b) => a.price - b.price,
-      "price-desc": (a, b) => b.price - a.price,
-      "rating-desc": (a, b) => b.rating - a.rating
-    };
-    if (sorters[state.sort]) result.sort(sorters[state.sort]);
-
-    return result;
-  }
-
-  function createCard(book) {
-    return `
-      <article class="book-card">
-        <a href="book.html?id=${encodeURIComponent(book.id)}">
-          <img src="${escapeHTML(book.image || book.cover)}" alt="Cover of ${escapeHTML(book.title)}" loading="lazy">
-          <h2>${escapeHTML(book.title)}</h2>
-          <p>${escapeHTML(book.author)}</p>
-          <p><strong>$${Number(book.price).toFixed(2)}</strong></p>
-          <p>Rating: ${escapeHTML(book.rating)} / 5</p>
-        </a>
-      </article>`;
-  }
-
-  function render() {
-    const books = getVisibleBooks();
-
-    $filterButtons.each(function () {
-      const active = $(this).data("category") === state.category;
-      $(this).toggleClass("active", active).attr("aria-pressed", active);
-    });
-
-    $count.text(`Showing ${books.length} of ${booksData.length} books`);
-    $("#no-results").toggle(books.length === 0);
-
-    $grid.stop(true, true).hide().html(books.map(createCard).join("")).fadeIn(300);
-  }
-
-  $filterButtons.on("click", function () {
-    state.category = $(this).data("category");
-    render();
-  });
-
-  $("#search-input").on("input", function () {
-    state.search = $(this).val();
-    render();
-  });
-
-  $("#sort-select").on("change", function () {
-    state.sort = $(this).val();
-    render();
-  });
-
-  $("#toggle-filters-btn").on("click", function () {
-    const open = $(this).attr("aria-expanded") === "true";
-    $(this).attr("aria-expanded", !open);
-    $("#filters-panel").stop(true, true).slideToggle(200);
-  });
-
-  render();
-});
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/book-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>
