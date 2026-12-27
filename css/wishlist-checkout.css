@@ -1,4 +1,4 @@
-/* ===== WISHLIST & CHECKOUT (matching book.css style) ===== */
+
 .page-section {
   max-width: 980px;
   margin: 0 auto;
@@ -16,7 +16,7 @@
   margin: 1.5rem 0 1rem;
 }
 
-/* Wishlist card buttons */
+
 .book-card .card-actions {
   display: flex;
   flex-wrap: wrap;
@@ -24,7 +24,7 @@
   margin-top: 0.8rem;
 }
 
-/* Buttons matching book.css */
+
 .wc-btn {
   border: none;
   padding: 0.75rem 1.4rem;
@@ -75,7 +75,7 @@
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
 }
 
-/* Checkout card & table */
+
 .checkout-card {
   background: #ffffff;
   padding: 2rem;
@@ -117,7 +117,7 @@
   color: var(--ink);
 }
 
-/* Checkout form matching .review-form */
+
 .checkout-form {
   background: #ffffff;
   padding: 2rem;
@@ -170,7 +170,7 @@
   min-height: 1rem;
 }
 
-/* Feedback messages matching book.css */
+
 .feedback-msg {
   margin-top: 0.5rem;
   padding: 0.75rem 1.1rem;

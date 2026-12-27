@@ -1,4 +1,4 @@
-// Catalog page: render, filter, search and sort the books in booksData
+
 $(function () {
   if (typeof booksData === "undefined") {
     $("#results-count").text("Book data did not load. Check js/book-data.js.");
@@ -7,7 +7,7 @@ $(function () {
 
   const categories = ["All", "Fiction", "Nonfiction", "Romance", "Children"];
 
-  // Read ?category=... (used by the Home page category cards)
+
   const requested = new URLSearchParams(window.location.search).get("category") || "";
 
   const state = {
@@ -31,7 +31,7 @@ $(function () {
       return inCategory && matches;
     });
 
-    // filter() returns a new array, so sorting never changes booksData
+
     const sorters = {
       "price-asc": (a, b) => a.price - b.price,
       "price-desc": (a, b) => b.price - a.price,
