@@ -1,83 +1,97 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catalog | LoveBooks</title>
+// Catalog page: render, filter, search and sort the books in booksData
+$(function () {
+  if (typeof booksData === "undefined") {
+    $("#results-count").text("Book data did not load. Check js/books.js.");
+    return;
+  }
 
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-</head>
-<body>
+  const categories = ["All", "Fiction", "Nonfiction", "Romance", "Children"];
 
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="index.html" class="logo">LoveBooks</a>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="catalog.html" class="active">Catalog</a></li>
-          <li><a href="wishlist.html">Wishlist</a></li>
-          <li><a href="checkout.html">Cart / Checkout</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  // Read ?category=... (used by the Home page category cards)
+  const requested = new URLSearchParams(window.location.search).get("category") || "";
 
-  <main class="container catalog-page">
-    <section class="catalog-header">
-      <h1>Book Catalog</h1>
-      <p id="results-count">Showing all books</p>
-    </section>
+  const state = {
+    category: categories.find(c => c.toLowerCase() === requested.toLowerCase()) || "All",
+    search: "",
+    sort: "default"
+  };
 
-    <section class="catalog-controls">
-      <div class="search-wrapper">
-        <input
-          type="text"
-          id="search-input"
-          placeholder="Search by title or author..."
-          aria-label="Search books by title or author"
-        />
-      </div>
+  const $grid = $("#books-grid");
+  const $count = $("#results-count");
+  const $filterButtons = $("#filters-panel .filter-btn");
 
-      <div class="sort-wrapper">
-        <label for="sort-select">Sort by:</label>
-        <select id="sort-select">
-          <option value="default">Default</option>
-          <option value="price-asc">Price: Low to High</option>
-          <option value="price-desc">Price: High to Low</option>
-          <option value="rating-desc">Rating: High to Low</option>
-        </select>
-      </div>
+  // Make text safe to insert into HTML
+  const escapeHTML = value => $("<div>").text(value).html().replace(/"/g, "&quot;");
 
-      <button type="button" id="toggle-filters-btn" class="btn-filter-toggle">
-        Filter Categories
-      </button>
-    </section>
+  function getVisibleBooks() {
+    const query = state.search.trim().toLowerCase();
 
-    <section id="filters-panel" class="category-filters">
-      <button type="button" class="filter-btn active" data-category="All">All</button>
-      <button type="button" class="filter-btn" data-category="Fiction">Fiction</button>
-      <button type="button" class="filter-btn" data-category="Nonfiction">Nonfiction</button>
-      <button type="button" class="filter-btn" data-category="Romance">Romance</button>
-      <button type="button" class="filter-btn" data-category="Children">Children</button>
-    </section>
+    const result = booksData.filter(book => {
+      const inCategory = state.category === "All" ||
+        book.category.toLowerCase() === state.category.toLowerCase();
+      const matches = book.title.toLowerCase().includes(query) ||
+        book.author.toLowerCase().includes(query);
+      return inCategory && matches;
+    });
 
-    <section id="books-grid" class="books-grid"></section>
+    // filter() returns a new array, so sorting never changes booksData
+    const sorters = {
+      "price-asc": (a, b) => a.price - b.price,
+      "price-desc": (a, b) => b.price - a.price,
+      "rating-desc": (a, b) => b.rating - a.rating
+    };
+    if (sorters[state.sort]) result.sort(sorters[state.sort]);
 
-    <p id="no-results" class="no-results" style="display: none;">
-      No books found matching your search or filter.
-    </p>
-  </main>
+    return result;
+  }
 
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 LoveBooks. All rights reserved.</p>
-    </div>
-  </footer>
+  function createCard(book) {
+    return `
+      <article class="book-card">
+        <a href="book.html?id=${encodeURIComponent(book.id)}">
+          <img src="${escapeHTML(book.image || book.cover)}" alt="Cover of ${escapeHTML(book.title)}" loading="lazy">
+          <h2>${escapeHTML(book.title)}</h2>
+          <p>${escapeHTML(book.author)}</p>
+          <p><strong>$${Number(book.price).toFixed(2)}</strong></p>
+          <p>Rating: ${escapeHTML(book.rating)} / 5</p>
+        </a>
+      </article>`;
+  }
 
-  <script src="js/books.js"></script>
-  <script src="js/catalog.js"></script>
-</body>
-</html>
+  function render() {
+    const books = getVisibleBooks();
+
+    $filterButtons.each(function () {
+      const active = $(this).data("category") === state.category;
+      $(this).toggleClass("active", active).attr("aria-pressed", active);
+    });
+
+    $count.text(`Showing ${books.length} of ${booksData.length} books`);
+    $("#no-results").toggle(books.length === 0);
+
+    $grid.stop(true, true).hide().html(books.map(createCard).join("")).fadeIn(300);
+  }
+
+  $filterButtons.on("click", function () {
+    state.category = $(this).data("category");
+    render();
+  });
+
+  $("#search-input").on("input", function () {
+    state.search = $(this).val();
+    render();
+  });
+
+  $("#sort-select").on("change", function () {
+    state.sort = $(this).val();
+    render();
+  });
+
+  $("#toggle-filters-btn").on("click", function () {
+    const open = $(this).attr("aria-expanded") === "true";
+    $(this).attr("aria-expanded", !open);
+    $("#filters-panel").stop(true, true).slideToggle(200);
+  });
+
+  render();
+});
