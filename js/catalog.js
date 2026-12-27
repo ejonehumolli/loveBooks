@@ -1,131 +1,82 @@
-$(document).ready(function () {
-  const $booksGrid = $("#books-grid");
-  const $resultsCount = $("#results-count");
-  const $noResults = $("#no-results");
-  const $searchInput = $("#search-input");
-  const $sortSelect = $("#sort-select");
-  const $filterBtns = $(".filter-btn");
-  const $filtersPanel = $("#filters-panel");
-  const $toggleFiltersBtn = $("#toggle-filters-btn");
-
-  let currentCategory = "All";
-  let currentSearch = "";
-  let currentSort = "default";
-
-  const urlParams = new URLSearchParams(window.location.search);
-  const categoryFromUrl = urlParams.get("category");
-
-  if (categoryFromUrl) {
-    currentCategory = categoryFromUrl;
-    $filterBtns.removeClass("active");
-    $filterBtns.each(function () {
-      if (
-        $(this).data("category").toLowerCase() ===
-        categoryFromUrl.toLowerCase()
-      ) {
-        $(this).addClass("active");
-        currentCategory = $(this).data("category");
-      }
-    });
+// Catalog page: render, filter, search and sort the books in booksData
+$(function () {
+  if (typeof booksData === "undefined") {
+    $("#results-count").text("Book data did not load. Check js/book-data.js.");
+    return;
   }
 
-  function updateCatalog() {
-    if (typeof booksData === "undefined" || !Array.isArray(booksData)) {
-      $booksGrid.html("<p>Could not load booksData.</p>");
-      return;
-    }
+  const categories = ["All", "Fiction", "Nonfiction", "Romance", "Children"];
 
-    let filteredBooks = booksData.filter(function (book) {
-      const matchesCategory =
-        currentCategory === "All" ||
-        (book.category &&
-          book.category.toLowerCase() === currentCategory.toLowerCase());
+  // Read ?category=... (used by the Home page category cards)
+  const requested = new URLSearchParams(window.location.search).get("category") || "";
 
-      const query = currentSearch.trim().toLowerCase();
-      const title = (book.title || "").toLowerCase();
-      const author = (book.author || "").toLowerCase();
-      const matchesSearch = title.includes(query) || author.includes(query);
+  const state = {
+    category: categories.find(c => c.toLowerCase() === requested.toLowerCase()) || "All",
+    search: "",
+    sort: "default"
+  };
 
-      return matchesCategory && matchesSearch;
+  const $grid = $("#books-grid");
+  const $count = $("#results-count");
+  const $filterButtons = $("#filters-panel .filter-btn");
+
+  function getVisibleBooks() {
+    const query = state.search.trim().toLowerCase();
+
+    const result = booksData.filter(book => {
+      const inCategory = state.category === "All" ||
+        book.category.toLowerCase() === state.category.toLowerCase();
+      const matches = book.title.toLowerCase().includes(query) ||
+        book.author.toLowerCase().includes(query);
+      return inCategory && matches;
     });
 
-    if (currentSort === "price-asc") {
-      filteredBooks.sort((a, b) => Number(a.price) - Number(b.price));
-    } else if (currentSort === "price-desc") {
-      filteredBooks.sort((a, b) => Number(b.price) - Number(a.price));
-    } else if (currentSort === "rating-desc") {
-      filteredBooks.sort((a, b) => Number(b.rating) - Number(a.rating));
-    }
+    // filter() returns a new array, so sorting never changes booksData
+    const sorters = {
+      "price-asc": (a, b) => a.price - b.price,
+      "price-desc": (a, b) => b.price - a.price,
+      "rating-desc": (a, b) => b.rating - a.rating
+    };
+    if (sorters[state.sort]) result.sort(sorters[state.sort]);
 
-    $resultsCount.text(
-      `Showing ${filteredBooks.length} of ${booksData.length} books`
-    );
-
-    renderBooks(filteredBooks);
+    return result;
   }
 
-  function renderBooks(books) {
-    if (books.length === 0) {
-      $booksGrid.hide().empty();
-      $noResults.fadeIn(200);
-      return;
-    }
+  function render() {
+    const books = getVisibleBooks();
 
-    $noResults.hide();
+    $filterButtons.each(function () {
+      const active = $(this).data("category") === state.category;
+      $(this).toggleClass("active", active).attr("aria-pressed", active);
+    });
 
-    const cardsHtml = books
-      .map(function (book) {
-        const imageSrc = book.image || book.cover || "images/placeholder.jpg";
-        const priceFormatted = Number(book.price || 0).toFixed(2);
-        const rating = book.rating !== undefined ? book.rating : "N/A";
+    $count.text(`Showing ${books.length} of ${booksData.length} books`);
+    $("#no-results").toggle(books.length === 0);
 
-        return `
-          <article class="book-card">
-            <a href="book.html?id=${book.id}" class="book-card-link">
-              <img src="${imageSrc}" alt="${book.title}" class="book-cover" />
-            </a>
-            <div class="book-info">
-              <span class="book-category">${book.category || ""}</span>
-              <h3 class="book-title">
-                <a href="book.html?id=${book.id}">${book.title}</a>
-              </h3>
-              <p class="book-author">by ${book.author}</p>
-              <div class="book-meta">
-                <span class="book-price">$${priceFormatted}</span>
-                <span class="book-rating">★ ${rating}</span>
-              </div>
-              <a href="book.html?id=${book.id}" class="btn-view-details">
-                View Details
-              </a>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
-
-    $booksGrid.hide().html(cardsHtml).fadeIn(250);
+    const cardsHtml = books.map(book => createBookCard(book)).join("");
+    $grid.stop(true, true).hide().html(cardsHtml).fadeIn(300);
   }
 
-  $filterBtns.on("click", function () {
-    $filterBtns.removeClass("active");
-    $(this).addClass("active");
-    currentCategory = $(this).data("category");
-    updateCatalog();
+  $filterButtons.on("click", function () {
+    state.category = $(this).data("category");
+    render();
   });
 
-  $searchInput.on("input", function () {
-    currentSearch = $(this).val();
-    updateCatalog();
+  $("#search-input").on("input", function () {
+    state.search = $(this).val();
+    render();
   });
 
-  $sortSelect.on("change", function () {
-    currentSort = $(this).val();
-    updateCatalog();
+  $("#sort-select").on("change", function () {
+    state.sort = $(this).val();
+    render();
   });
 
-  $toggleFiltersBtn.on("click", function () {
-    $filtersPanel.slideToggle(250);
+  $("#toggle-filters-btn").on("click", function () {
+    const open = $(this).attr("aria-expanded") === "true";
+    $(this).attr("aria-expanded", !open);
+    $("#filters-panel").stop(true, true).slideToggle(200);
   });
 
-  updateCatalog();
+  render();
 });
